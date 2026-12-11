@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1c1917" />
+  <title>彬彬的家</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Door / outside -->
+    <section id="screen-door" class="screen active" aria-label="門外">
+      <div class="scene-wrap">
+        <img id="door-bg" class="scene-img" src="assets/door-exterior.jpg" alt="彬彬的家門口" />
+        <div class="vignette"></div>
+      </div>
+      <header class="top-bar safe-top">
+        <div class="brand">彬彬的家</div>
+        <div id="door-clock" class="clock">--:--</div>
+      </header>
+      <div class="door-status-card safe-bottom">
+        <p id="door-hint" class="hint">門內安靜…</p>
+        <p id="door-activity-hint" class="subhint"></p>
+        <button id="btn-enter" class="btn primary large" type="button">入去見佢</button>
+      </div>
+    </section>
+
+    <!-- Room -->
+    <section id="screen-room" class="screen" aria-label="房間" hidden>
+      <div class="scene-wrap" id="scene-wrap">
+        <img id="scene-a" class="scene-layer active" alt="" />
+        <img id="scene-b" class="scene-layer" alt="" />
+        <video id="video-a" class="scene-layer video-layer" playsinline muted loop></video>
+        <video id="video-b" class="scene-layer video-layer" playsinline muted loop></video>
+        <div class="vignette soft"></div>
+        <div id="ken-burns" class="ken-burns" hidden></div>
+      </div>
+
+      <header class="top-bar room-top safe-top">
+        <button id="btn-leave" class="btn ghost icon" type="button" aria-label="出門">←</button>
+        <div class="room-title">
+          <span id="activity-label">打招呼</span>
+          <span id="room-clock" class="clock tiny"></span>
+        </div>
+        <button id="btn-diary" class="btn ghost icon" type="button" aria-label="日記">📔</button>
+      </header>
+
+      <div class="stats-bar safe-top-offset">
+        <div class="stat" data-stat="mood"><span class="stat-ico">😊</span><div class="bar"><i id="bar-mood"></i></div></div>
+        <div class="stat" data-stat="energy"><span class="stat-ico">⚡</span><div class="bar"><i id="bar-energy"></i></div></div>
+        <div class="stat" data-stat="hunger"><span class="stat-ico">🍙</span><div class="bar"><i id="bar-hunger"></i></div></div>
+        <div class="stat" data-stat="bond"><span class="stat-ico">💛</span><div class="bar"><i id="bar-bond"></i></div></div>
+      </div>
+
+      <div id="speech" class="speech" hidden>
+        <p id="speech-text"></p>
+      </div>
+
+      <nav class="action-dock safe-bottom">
+        <button class="dock-btn" data-act="talk" type="button"><span>💬</span><small>傾偈</small></button>
+        <button class="dock-btn" data-act="snack" type="button"><span>🍪</span><small>小食</small></button>
+        <button class="dock-btn" data-act="music" type="button"><span>🎧</span><small>聽歌</small></button>
+        <button class="dock-btn" data-act="cheer" type="button"><span>👏</span><small>鼓勵</small></button>
+        <button class="dock-btn" data-act="blanket" type="button"><span>🛏️</span><small>蓋被</small></button>
+        <button class="dock-btn" data-act="note" type="button"><span>📝</span><small>紙條</small></button>
+        <button class="dock-btn" data-act="wardrobe" type="button"><span>👕</span><small>換衫</small></button>
+      </nav>
+    </section>
+
+    <!-- Wardrobe sheet -->
+    <div id="sheet-wardrobe" class="sheet" hidden>
+      <div class="sheet-backdrop" data-close="wardrobe"></div>
+      <div class="sheet-panel safe-bottom">
+        <div class="sheet-handle"></div>
+        <h2>衣櫃</h2>
+        <p class="sheet-sub">幫彬彬揀今日著咩</p>
+        <div class="outfit-grid" id="outfit-grid"></div>
+        <button class="btn ghost full" type="button" data-close="wardrobe">收起</button>
+      </div>
+    </div>
+
+    <!-- Diary sheet -->
+    <div id="sheet-diary" class="sheet" hidden>
+      <div class="sheet-backdrop" data-close="diary"></div>
+      <div class="sheet-panel safe-bottom">
+        <div class="sheet-handle"></div>
+        <h2>今日日記</h2>
+        <p class="sheet-sub">你唔喺度嗰陣，佢做過呢啲</p>
+        <ul id="diary-list" class="diary-list"></ul>
+        <button class="btn ghost full" type="button" data-close="diary">知道啦</button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" hidden></div>
+  </div>
+  <script src="js/assets.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
